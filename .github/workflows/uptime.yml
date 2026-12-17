@@ -1,0 +1,12 @@
+name: Uptime Monitor
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check live /health endpoint
+        if: vars.LIVE_URL != ''
+        run: curl --fail --max-time 20 --retry 3 --retry-delay 10 "${{ vars.LIVE_URL }}/health"
